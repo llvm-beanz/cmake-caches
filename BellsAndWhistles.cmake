@@ -11,6 +11,7 @@ set(LLVM_BUILD_LLVM_DYLIB On CACHE BOOL "")
 
 set(LLVM_INCLUDE_DXIL_TESTS On CACHE BOOL "")
 set(DXIL_DIS /usr/local/bin/dxil-dis CACHE STRING "")
+set(CLANG_ENABLE_HLSL On CACHE BOOL "")
 
 set(LLVM_ENABLE_PROJECTS clang
                          clang-tools-extra
