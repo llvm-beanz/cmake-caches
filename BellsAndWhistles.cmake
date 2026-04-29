@@ -16,13 +16,20 @@ set(CLANG_ENABLE_HLSL On CACHE BOOL "")
 set(LLVM_ENABLE_PROJECTS clang
                          clang-tools-extra
                          mlir CACHE STRING "")
-#set(LLVM_ENABLE_RUNTIMES libcxx
-#                        compiler-rt CACHE STRING "")
+set(LLVM_ENABLE_RUNTIMES libcxx
+                         compiler-rt CACHE STRING "")
 
 if (EXISTS $ENV{HOME}/dev/HLSLTest/)
   set(LLVM_EXTERNAL_OFFLOADTEST_SOURCE_DIR $ENV{HOME}/dev/HLSLTest/ CACHE STRING "")
-  set(LLVM_EXTERNAL_PROJECTS OffloadTest CACHE STRING "")
+  list(APPEND _external_projects OffloadTest)
 endif()
+
+if (EXISTS $ENV{HOME}/dev/lwvm/)
+  set(LLVM_EXTERNAL_LWVM_SOURCE_DIR $ENV{HOME}/dev/lwvm/ CACHE STRING "")
+  list(APPEND _external_projects LWVM)
+endif()
+
+set(LLVM_EXTERNAL_PROJECTS ${_external_projects} CACHE STRING "")
 
 if (EXISTS $ENV{HOME}/dev/offload-golden-images/)
   set(GOLDENIMAGE_DIR $ENV{HOME}/dev/offload-golden-images/ CACHE STRING "")
@@ -46,26 +53,26 @@ set(LLVM_TOOLCHAIN_TOOLS
   llvm-size
   CACHE STRING "")
 
-#set(LLVM_DISTRIBUTION_COMPONENTS
-#  clang
-#  LTO
-#  clang-format
-#  clang-tidy
-#  clangd
-#  clang-resource-headers
-#  lld
-#  builtins
-#  ${LLVM_TOOLCHAIN_TOOLS}
-#  CACHE STRING "")
+set(LLVM_DISTRIBUTION_COMPONENTS
+  clang
+  LTO
+  clang-format
+  clang-tidy
+  clangd
+  clang-resource-headers
+  #lld
+  builtins
+  ${LLVM_TOOLCHAIN_TOOLS}
+  CACHE STRING "")
 
-#set(LLVM_RUNTIME_DISTRIBUTION_COMPONENTS
-#  asan
-#  ubsan
-#  lsan
-#  tsan
-#  fuzzer
-#  cxx-headers
-#  CACHE STRING "")
+set(LLVM_RUNTIME_DISTRIBUTION_COMPONENTS
+  asan
+  ubsan
+  lsan
+  tsan
+  fuzzer
+  cxx-headers
+  CACHE STRING "")
 #set(LLDB_CODESIGN_IDENTITY "Mac Developer" CACHE STRING "")
 
 string(TOUPPER "${CMAKE_BUILD_TYPE}" uppercase_CMAKE_BUILD_TYPE)
@@ -81,6 +88,12 @@ if (CMAKE_CONFIGURATION_TYPES)
   set(CMAKE_CXX_FLAGS_DEBUG "${CMAKE_CXX_FLAGS_DEBUG} -fsanitize=address,undefined -fno-sanitize=vptr,function -fno-sanitize-recover=all")
   set(CMAKE_C_FLAGS_DEBUG "${CMAKE_CXX_FLAGS_DEBUG} -fsanitize=address,undefined -fno-sanitize=vptr,function -fno-sanitize-recover=all")
   set(LLVM_OPTIMIZED_TABLEGEN On CACHE BOOL "")
+endif()
+
+find_program(CLANG_TIDY clang-tidy)
+if (CLANG_TIDY)
+  set(OFFLOADTEST_USE_CLANG_TIDY On CACHE BOOL "")
+  set(OFFLOADTEST_CLANG_TIDY_APPLY_FIX On CACHE BOOL "")
 endif()
 
 if(NOT $ENV{TOOLCHAINS} STREQUAL "")
@@ -100,5 +113,5 @@ if(NOT $ENV{TOOLCHAINS} STREQUAL "")
   set(CMAKE_CXX_COMPILER ${CMAKE_CXX_COMPILER} CACHE STRING "")
 endif()
 
-set(LLDB_TEST_CLANG ON CACHE BOOL "")
-set(SWIFT_BUILD_PERF_TESTSUITE OFF CACHE BOOL "")
+#set(LLDB_TEST_CLANG ON CACHE BOOL "")
+#set(SWIFT_BUILD_PERF_TESTSUITE OFF CACHE BOOL "")
