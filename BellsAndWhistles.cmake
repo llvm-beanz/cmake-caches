@@ -10,10 +10,15 @@ set(LLVM_BUILD_LLVM_DYLIB On CACHE BOOL "")
 #set(CLANG_ENABLE_BOOTSTRAP On CACHE BOOL "")
 
 set(LLVM_INCLUDE_DXIL_TESTS On CACHE BOOL "")
-set(DXIL_DIS /usr/local/bin/dxil-dis CACHE STRING "")
-set(CLANG_ENABLE_HLSL On CACHE BOOL "")
 
-if (EXISTS $ENV{HOME}/dev/llvm-project/feme)
+if(UNIX)
+  set(HOME_DIR $HOME_DIR)
+else()
+  set(HOME_DIR $ENV{USERPROFILE})
+endif()
+
+set(CLANG_ENABLE_HLSL On CACHE BOOL "")
+if (EXISTS $HOME_DIR/dev/llvm-project/feme)
   set(feme feme)
 endif()
 
@@ -24,25 +29,28 @@ set(LLVM_ENABLE_PROJECTS clang
 set(LLVM_ENABLE_RUNTIMES libcxx
                          compiler-rt CACHE STRING "")
 
-if (EXISTS $ENV{HOME}/dev/offload-test-suite/)
-  set(LLVM_EXTERNAL_OFFLOADTEST_SOURCE_DIR $ENV{HOME}/dev/offload-test-suite/ CACHE STRING "")
+if (EXISTS $HOME_DIR/dev/offload-test-suite/)
+  set(LLVM_EXTERNAL_OFFLOADTEST_SOURCE_DIR $HOME_DIR/dev/offload-test-suite/ CACHE STRING "")
   list(APPEND _external_projects OffloadTest)
 endif()
 
-if (EXISTS $ENV{HOME}/dev/lwvm/)
-  set(LLVM_EXTERNAL_LWVM_SOURCE_DIR $ENV{HOME}/dev/lwvm/ CACHE STRING "")
+if (EXISTS $HOME_DIR/dev/lwvm/)
+  set(LLVM_EXTERNAL_LWVM_SOURCE_DIR $HOME_DIR/dev/lwvm/ CACHE STRING "")
   list(APPEND _external_projects LWVM)
 endif()
 
 set(LLVM_EXTERNAL_PROJECTS ${_external_projects} CACHE STRING "")
 
-if (EXISTS $ENV{HOME}/dev/offload-golden-images/)
-  set(GOLDENIMAGE_DIR $ENV{HOME}/dev/offload-golden-images/ CACHE STRING "")
+if (EXISTS $HOME_DIR/dev/offload-golden-images/)
+  set(GOLDENIMAGE_DIR $HOME_DIR/dev/offload-golden-images/ CACHE STRING "")
 endif()
 
 
-if (EXISTS $ENV{HOME}/dev/DirectXShaderCompiler/build-rel/bin/)
-  set(DXC_DIR $ENV{HOME}/dev/DirectXShaderCompiler/build-rel/bin/ CACHE STRING "")
+if (EXISTS $HOME_DIR/dev/DirectXShaderCompiler/build-rel/bin/)
+  set(DXC_DIR $HOME_DIR/dev/DirectXShaderCompiler/build-rel/bin/ CACHE STRING "")
+  set(DXIL_DIS ${DXC_DIR}/llvm-dis CACHE STRING "")
+elseif (EXISTS /usr/local/bin/dxil-dis)
+  set(DXIL_DIS /usr/local/bin/dxil-dis CACHE STRING "")
 endif()
 
 
