@@ -1,6 +1,6 @@
 set(LLVM_ENABLE_ASSERTIONS On CACHE BOOL "")
-set(LLVM_TARGETS_TO_BUILD Native CACHE STRING "")
-set(LLVM_EXPERIMENTAL_TARGETS_TO_BUILD "DirectX;SPIRV" CACHE STRING "")
+set(LLVM_TARGETS_TO_BUILD "Native;SPIRV;AMDGPU" CACHE STRING "")
+set(LLVM_EXPERIMENTAL_TARGETS_TO_BUILD "DirectX" CACHE STRING "")
 set(CMAKE_BUILD_TYPE RelWithDebInfo CACHE STRING "")
 set(CMAKE_INSTALL_PREFIX $ENV{PWD}/install CACHE STRING "")
 set(LLVM_CREATE_XCODE_TOOLCHAIN On CACHE BOOL "")
@@ -13,14 +13,19 @@ set(LLVM_INCLUDE_DXIL_TESTS On CACHE BOOL "")
 set(DXIL_DIS /usr/local/bin/dxil-dis CACHE STRING "")
 set(CLANG_ENABLE_HLSL On CACHE BOOL "")
 
+if (EXISTS $ENV{HOME}/dev/llvm-project/feme)
+  set(feme feme)
+endif()
+
 set(LLVM_ENABLE_PROJECTS clang
                          clang-tools-extra
-                         mlir CACHE STRING "")
+                         mlir
+                         ${feme} CACHE STRING "")
 set(LLVM_ENABLE_RUNTIMES libcxx
                          compiler-rt CACHE STRING "")
 
-if (EXISTS $ENV{HOME}/dev/HLSLTest/)
-  set(LLVM_EXTERNAL_OFFLOADTEST_SOURCE_DIR $ENV{HOME}/dev/HLSLTest/ CACHE STRING "")
+if (EXISTS $ENV{HOME}/dev/offload-test-suite/)
+  set(LLVM_EXTERNAL_OFFLOADTEST_SOURCE_DIR $ENV{HOME}/dev/offload-test-suite/ CACHE STRING "")
   list(APPEND _external_projects OffloadTest)
 endif()
 
