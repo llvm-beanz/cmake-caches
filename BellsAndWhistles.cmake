@@ -11,6 +11,11 @@ set(LLVM_BUILD_LLVM_DYLIB On CACHE BOOL "")
 
 set(LLVM_INCLUDE_DXIL_TESTS On CACHE BOOL "")
 
+if(WIN32)
+  set(CMAKE_CXX_COMPILER "clang-cl.exe" CACHE STRING "")
+  set(CMAKE_C_COMPILER "clang-cl.exe" CACHE STRING "")
+endif()
+
 if(UNIX)
   set(HOME_DIR ${HOME_DIR})
 else()
