@@ -23,7 +23,7 @@ else()
 endif()
 
 set(CLANG_ENABLE_HLSL On CACHE BOOL "")
-if (EXISTS ${HOME_DIR}/dev/llvm-project/feme)
+if (EXISTS ${HOME_DIR}/dev/llvm-project/feme/CMakeLists.txt)
   set(feme feme)
 endif()
 
@@ -42,6 +42,11 @@ endif()
 if (EXISTS ${HOME_DIR}/dev/lwvm/)
   set(LLVM_EXTERNAL_LWVM_SOURCE_DIR ${HOME_DIR}/dev/lwvm/ CACHE STRING "")
   list(APPEND _external_projects LWVM)
+endif()
+
+if (EXISTS ${HOME_DIR}/dev/dxil-tools/)
+  set(LLVM_EXTERNAL_DXIL_TOOLS_SOURCE_DIR ${HOME_DIR}/dev/dxil-tools/ CACHE STRING "")
+  list(APPEND _external_projects dxil-tools)
 endif()
 
 set(LLVM_EXTERNAL_PROJECTS ${_external_projects} CACHE STRING "")
