@@ -17,7 +17,7 @@ if(WIN32)
 endif()
 
 if(UNIX)
-  set(HOME_DIR ${HOME_DIR})
+  set(HOME_DIR $ENV{HOME})
 else()
   set(HOME_DIR $ENV{USERPROFILE})
 endif()
